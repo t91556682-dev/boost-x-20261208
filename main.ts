@@ -26,10 +26,16 @@ try {
   process.exit(1);
 }
 
-// Validate that the file is the expected list form before copying it.
+// Validate that the file is the expected list form before copying it,
+// and that it names 1 to 4 posts, as the bounty allows.
 const parsed = JSON.parse(postsText) as unknown;
 if (!parsed || typeof parsed !== 'object' || !Array.isArray((parsed as { posts?: unknown }).posts)) {
   console.error('POSTS.json must be {"posts": [...]}');
+  process.exit(1);
+}
+const postCount = (parsed as { posts: unknown[] }).posts.length;
+if (postCount < 1 || postCount > 4) {
+  console.error(`POSTS.json must name 1 to 4 posts, got ${postCount}`);
   process.exit(1);
 }
 
